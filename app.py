@@ -25,10 +25,13 @@ if user_input:
     with st.chat_message('user'):
         st.text(user_input)
 
-    response = chatbot.invoke({'messages': [HumanMessage(content=user_input)]}, config=config)
-
-    ai_messages = response['messages'][-1].text
-    # add the assistant reply to message_history
-    st.session_state['message_history'].append({'role': 'assistant', 'content': ai_messages})
+    # first add the message to message_history
     with st.chat_message('assistant'):
-        st.markdown(ai_messages)
+        ai_message = st.write_stream(
+            message_chunk.text for message_chunk, metadata in chatbot.stream(
+                {'messages': [HumanMessage(content=user_input)]}, 
+                config=config,
+                stream_mode='messages'
+            )
+        )
+    st.session_state['message_history'].append({'role': 'assistant', 'content': ai_message})
