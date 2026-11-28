@@ -4,3 +4,4 @@ langchain-google-genai
 google-genai
 python-dotenv
 streamlit
+langgraph-checkpoint-sqlite==3.1.0
